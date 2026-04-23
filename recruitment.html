@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-ZA" data-dashboard-stage="recruitment">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Recruitment milestone — candidate and hiring manager survey scores." />
+    <title>Recruitment · Survey dashboard · Valterra Platinum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <img class="site-header__logo" src="LOGO.svg" alt="Valterra Platinum" width="204" height="62" />
+        <div class="site-header__meta">
+          <p class="site-header__eyebrow">Talent &amp; recruitment</p>
+          <h1 class="site-header__title">Recruitment experience dashboard</h1>
+          <p class="site-header__period"><span id="reporting-period"></span> · <span id="scale-label"></span></p>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Dashboard pages">
+        <div class="site-nav__inner">
+          <a href="index.html" data-nav="overview">Overview</a>
+          <a href="recruitment.html" data-nav="recruitment">Recruitment</a>
+          <a href="onboarding.html" data-nav="onboarding">Onboarding</a>
+          <a href="candidates.html" data-nav="candidates">Candidates</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main" class="main">
+      <section class="panel panel--filters" aria-labelledby="filters-heading">
+        <h2 id="filters-heading" class="sr-only">Data scope</h2>
+        <div class="filters-toolbar">
+          <div class="filters-toolbar__op">
+            <label class="filters-toolbar__label" for="operation-filter">Operation</label>
+            <select id="operation-filter" class="select-operation"></select>
+          </div>
+        </div>
+        <div id="completion-metrics" class="completion-metrics" aria-label="Headline insights"></div>
+        <div class="score-legend--inline" aria-label="Mean score guide">
+          <p class="score-legend__inline-label">Score bands</p>
+          <ul class="score-legend__list--inline">
+            <li><span class="score-legend__swatch score-tier--green" aria-hidden="true"></span><span><strong>Green</strong> · 4.0+ · Strong</span></li>
+            <li><span class="score-legend__swatch score-tier--yellow" aria-hidden="true"></span><span><strong>Yellow</strong> · 3.5–3.9 · Acceptable</span></li>
+            <li><span class="score-legend__swatch score-tier--orange" aria-hidden="true"></span><span><strong>Orange</strong> · 3.0–3.4 · Watch</span></li>
+            <li><span class="score-legend__swatch score-tier--red" aria-hidden="true"></span><span><strong>Red</strong> · under 3.0 · Priority</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel timeline-panel" aria-labelledby="timeline-heading">
+        <div class="panel__head">
+          <h2 id="timeline-heading" class="panel__title">Hiring journey</h2>
+          <p class="panel__desc">Two milestones — select to view question-level detail.</p>
+        </div>
+        <div class="timeline" role="group" aria-label="Journey milestones">
+          <div class="timeline__rail" aria-hidden="true">
+            <span class="timeline__rail-bg"></span>
+            <span id="timeline-rail-fill" class="timeline__rail-fill"></span>
+          </div>
+          <div id="timeline-nodes" class="timeline__nodes"></div>
+        </div>
+      </section>
+
+      <section class="panel detail-panel" aria-labelledby="detail-panel-title">
+        <div class="detail-panel__head">
+          <div>
+            <h2 id="detail-panel-title" class="panel__title">Journey summary</h2>
+            <p id="detail-panel-lead" class="panel__desc"></p>
+            <p id="detail-interpretation" class="detail-panel__hint"></p>
+            <div id="perspective-tabs-host"></div>
+          </div>
+          <button type="button" id="reset-overview" class="btn btn--ghost" hidden>Full journey summary</button>
+        </div>
+        <div class="chart-grid chart-grid--detail">
+          <div class="chart-card chart-card--wide">
+            <h3 class="chart-card__title" id="chart-journey-title">Score comparison</h3>
+            <p class="chart-card__subtitle chart-card__subtitle--tight">Bar colours reflect score bands</p>
+            <div class="chart-card__canvas chart-card__canvas--journey">
+              <canvas id="chart-journey" aria-describedby="chart-journey-title"></canvas>
+            </div>
+          </div>
+          <div id="chart-radar-wrap" class="chart-card chart-card--radar" hidden>
+            <h3 class="chart-card__title" id="chart-radar-title">Theme shape</h3>
+            <p class="chart-card__subtitle">Candidate vs hiring manager overlay by theme</p>
+            <div class="chart-card__canvas chart-card__canvas--radar">
+              <canvas id="chart-radar" aria-describedby="chart-radar-title"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="di-heading">
+        <header class="di-panel__header">
+          <h2 id="di-heading" class="panel__title">Diversity &amp; inclusion insights</h2>
+          <p class="panel__desc di-disclaimer di-panel__note"><span id="di-note"></span></p>
+        </header>
+        <div class="chart-grid chart-grid--di">
+          <article class="chart-card chart-card--di-gender">
+            <h3 class="chart-card__title">Gender (self-identified)</h3>
+            <div class="chart-card__canvas chart-card__canvas--di-gender"><canvas id="chart-di-gender"></canvas></div>
+          </article>
+          <article class="chart-card chart-card--di-race">
+            <h3 class="chart-card__title">Race / population group</h3>
+            <p class="chart-card__subtitle chart-card__subtitle--race">South African EE-style categories</p>
+            <div class="chart-card__canvas chart-card__canvas--di-race"><canvas id="chart-di-race"></canvas></div>
+          </article>
+          <article class="chart-card chart-card--di-ee">
+            <h3 class="chart-card__title">Employment equity: plan vs actual</h3>
+            <p class="chart-card__subtitle chart-card__subtitle--tight">Plan = illustrative EE numerical targets. Actual = share of survey respondents.</p>
+            <div class="chart-card__canvas chart-card__canvas--di-ee"><canvas id="chart-di-ee" aria-label="EE plan vs actual"></canvas></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="insights-heading">
+        <div class="panel__head">
+          <h2 id="insights-heading" class="panel__title">Key insights</h2>
+          <p class="panel__desc">Scope: <strong id="insights-scope">All milestones</strong> · Candidate means</p>
+        </div>
+        <div class="insights-grid">
+          <div class="insights-card insights-card--top">
+            <h3 class="insights-card__title">Top rated questions</h3>
+            <ol id="insights-top" class="insights-list"></ol>
+          </div>
+          <div class="insights-card insights-card--bottom">
+            <h3 class="insights-card__title">Bottom rated questions</h3>
+            <ol id="insights-bottom" class="insights-list"></ol>
+          </div>
+          <div class="insights-card insights-card--trend">
+            <h3 class="insights-card__title">Month-on-month scores</h3>
+            <p class="chart-card__subtitle">Rolling six months — all perspectives.</p>
+            <div class="chart-card__canvas chart-card__canvas--trend"><canvas id="chart-trend"></canvas></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Internal use · Connect live survey exports via API to replace illustrative data in <code>js/data.js</code></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

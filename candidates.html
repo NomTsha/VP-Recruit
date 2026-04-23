@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Candidate management — individual respondents, statuses, and survey links." />
+    <title>Candidates · Survey dashboard · Valterra Platinum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <img class="site-header__logo" src="LOGO.svg" alt="Valterra Platinum" width="204" height="62" />
+        <div class="site-header__meta">
+          <p class="site-header__eyebrow">Talent &amp; recruitment</p>
+          <h1 class="site-header__title">Recruitment experience dashboard</h1>
+          <p class="site-header__period"><span id="reporting-period"></span> · <span id="scale-label"></span></p>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Dashboard pages">
+        <div class="site-nav__inner">
+          <a href="index.html" data-nav="overview">Overview</a>
+          <a href="recruitment.html" data-nav="recruitment">Recruitment</a>
+          <a href="onboarding.html" data-nav="onboarding">Onboarding</a>
+          <a href="candidates.html" data-nav="candidates">Candidates</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main" class="main">
+      <section class="panel panel--filters" aria-labelledby="filters-heading">
+        <h2 id="filters-heading" class="sr-only">Data scope</h2>
+        <div class="filters-toolbar">
+          <div class="filters-toolbar__op">
+            <label class="filters-toolbar__label" for="operation-filter">Operation</label>
+            <select id="operation-filter" class="select-operation"></select>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="candidates-heading">
+        <div class="panel__head">
+          <h2 id="candidates-heading" class="panel__title">Candidate management</h2>
+          <p class="panel__desc">Individual respondent details, completion status, channel, and response links. Use filters to narrow the list.</p>
+        </div>
+        <div id="candidates-content"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Internal use · Connect live survey exports via API to replace illustrative data in <code>js/data.js</code></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Survey management — hiring manager and candidate satisfaction, distribution, and response tracking."
+    />
+    <title>Survey management · Valterra Platinum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <img
+          class="site-header__logo"
+          src="LOGO.svg"
+          alt="Valterra Platinum"
+          width="204"
+          height="62"
+        />
+        <div class="site-header__meta">
+          <p class="site-header__eyebrow">Talent &amp; recruitment</p>
+          <h1 class="site-header__title">Recruitment experience dashboard</h1>
+          <p class="site-header__period">
+            <span id="reporting-period"></span>
+            · <span id="scale-label"></span>
+          </p>
+        </div>
+      </div>
+      <nav class="site-nav" aria-label="Dashboard pages">
+        <div class="site-nav__inner">
+          <a href="index.html" data-nav="overview">Overview</a>
+          <a href="recruitment.html" data-nav="recruitment">Recruitment</a>
+          <a href="hiring.html" data-nav="survey-management">Survey Management</a>
+          <a href="onboarding.html" data-nav="onboarding">Onboarding</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main" class="main main--survey-mgmt">
+      <section class="panel survey-intro-panel" aria-labelledby="survey-intro-heading">
+        <h2 id="survey-intro-heading" class="panel__title">Survey management</h2>
+        <p class="panel__desc survey-intro-panel__lead">
+          Design <strong>hiring manager</strong> and <strong>candidate</strong> satisfaction surveys to move beyond anecdotal feedback toward a data-led view of recruitment quality, partnership, clarity, timeliness, and overall experience — including where people disengage (“unconnected”) so you can act on non-response as well as scores.
+        </p>
+        <ul class="survey-intro-panel__list">
+          <li>Anchor feedback to milestones (e.g. HM: post-shortlisting / post-selection; candidate: after interview, post-offer, post-onboarding).</li>
+          <li>Assess engagement, transparency, efficiency, and satisfaction across the lifecycle.</li>
+          <li>Send personal links via email, WhatsApp, or SMS; add recipients manually or import a spreadsheet.</li>
+          <li>Track sends and completions; pending rows highlight recipients who have not yet responded.</li>
+        </ul>
+        <p class="survey-note">
+          Data is stored in this browser only until you connect a live API. Respondents must open their link on a device that shares this storage with your admin session, or use export/sync in a future backend.
+        </p>
+      </section>
+
+      <div class="survey-tabs-wrap">
+        <div id="survey-tabs" class="survey-tabs" role="tablist" aria-label="Survey management sections"></div>
+      </div>
+
+      <section
+        id="panel-surveys"
+        class="panel survey-panel"
+        aria-labelledby="surveys-panel-title"
+      >
+        <div class="survey-panel__head">
+          <h2 id="surveys-panel-title" class="panel__title">Surveys</h2>
+          <button type="button" id="btn-new-survey" class="btn btn--primary">
+            Create survey
+          </button>
+        </div>
+        <p class="panel__desc">
+          Edit or delete survey definitions. Default templates cover HM partnership and candidate experience; tailor questions to your process.
+        </p>
+        <div id="survey-list" class="survey-list"></div>
+      </section>
+
+      <section
+        id="panel-distribute"
+        class="panel survey-panel"
+        hidden
+        aria-labelledby="distribute-panel-title"
+      >
+        <div id="distribute-panel">
+          <h2 id="distribute-panel-title" class="panel__title">Send &amp; recipients</h2>
+          <p class="panel__desc">
+            Import <strong>CSV</strong> or <strong>Excel</strong> (.xlsx) with columns such as <code>name</code>, <code>email</code>, <code>phone</code> (header row). Then create invites to generate one link per person. Use Email, WhatsApp, or SMS actions to open your client with a pre-filled message.
+          </p>
+          <label class="survey-field survey-field--inline-max">
+            <span class="survey-field__label">Survey to send</span>
+            <select id="distribute-survey" class="survey-select survey-select--wide"></select>
+          </label>
+          <div class="survey-distribute-grid">
+            <div>
+              <label class="survey-field">
+                <span class="survey-field__label">Recipients (manual)</span>
+                <textarea
+                  id="recipient-bulk"
+                  class="survey-textarea"
+                  rows="6"
+                ></textarea>
+              </label>
+              <div class="survey-row-btns">
+                <button type="button" id="merge-manual-recipients" class="btn btn--ghost btn--small">
+                  Add to queue
+                </button>
+                <button type="button" id="clear-recipients" class="btn btn--ghost btn--small">
+                  Clear queue
+                </button>
+              </div>
+              <p id="recipient-preview-count" class="survey-muted">None.</p>
+            </div>
+            <div>
+              <label class="survey-field">
+                <span class="survey-field__label">Upload spreadsheet</span>
+                <input
+                  type="file"
+                  id="recipient-file"
+                  class="survey-file-input"
+                  accept=".csv,.xlsx,.xls,text/csv"
+                />
+              </label>
+              <p class="survey-muted survey-hint">
+                Excel: first sheet is read; include headers. Phone numbers for WhatsApp/SMS work best in international format (e.g. 27…).
+              </p>
+            </div>
+          </div>
+          <button type="button" id="create-invites" class="btn btn--primary survey-btn-create-invites">
+            Create invites from queue
+          </button>
+
+          <h3 class="survey-subheading">Invites &amp; channels</h3>
+          <div class="survey-table-wrap">
+            <table class="survey-table" aria-label="Survey invites">
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Phone</th>
+                  <th scope="col">Survey</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="invite-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="panel-responses"
+        class="panel survey-panel"
+        hidden
+        aria-labelledby="responses-panel-title"
+      >
+        <div id="responses-panel">
+          <h2 id="responses-panel-title" class="panel__title">Responses &amp; tracking</h2>
+          <p class="panel__desc">
+            Submissions linked to an invite token appear here with a short summary. Recipients without a submission remain <strong>pending</strong> or <strong>sent · no response</strong> in the table above — your “unconnected” signal alongside scores.
+          </p>
+          <div class="survey-table-wrap">
+            <table class="survey-table" aria-label="Survey responses">
+              <thead>
+                <tr>
+                  <th scope="col">Submitted</th>
+                  <th scope="col">Survey</th>
+                  <th scope="col">Recipient</th>
+                  <th scope="col">Summary</th>
+                </tr>
+              </thead>
+              <tbody id="responses-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div
+      id="survey-editor-modal"
+      class="survey-modal"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="editor-title"
+    >
+      <div class="survey-modal__box">
+        <h2 id="editor-title" class="survey-modal__title">Edit survey</h2>
+        <form id="survey-editor-form" class="survey-editor-form"></form>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <p>
+        Survey definitions, invites, and responses use browser storage on this device. Replace with a secure API for production email, WhatsApp Business, and SMS providers.
+      </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/survey-management.js"></script>
+  </body>
+</html>
